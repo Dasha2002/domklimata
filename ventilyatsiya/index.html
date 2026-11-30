@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Проектирование и монтаж вентиляции в Перми | Дом Климата</title>
-  <meta name="description" content="Вентиляция под ключ в Перми и Пермском крае: проектирование, поставка, монтаж, обслуживание и ремонт. Реальные объекты Дом Климата.">
+  <meta name="description" content="Вентиляция в Перми и Пермском крае: подбор приточных и приточно-вытяжных систем, бризеров, проектирование и монтаж. Квиз для подбора по трём вопросам.">
   <meta name="theme-color" content="#014454">
   <link rel="icon" href="../img/favicon.png" type="image/png">
   <link rel="preload" href="../fonts/Onest-Cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.css?v=20261028-rem">
+  <link rel="stylesheet" href="../css/styles.css?v=20261130-polish">
   <link rel="stylesheet" href="../vendor/fancybox/fancybox.css">
-  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/pages.css?v=20261130-review">
 </head>
 <body data-root="../" class="inner-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -26,9 +26,9 @@
 <div class="page-intro__panel">
 <div class="page-intro__content">
 <h1>Вентиляция под&nbsp;ключ</h1>
-<p class="page-intro__text">Полный цикл услуг: от проекта до монтажа в Перми и Пермском крае.</p>
+<p class="page-intro__text">Подберём систему вентиляции под ваше помещение и бюджет. Проектируем и монтируем вентиляцию для квартир, частных домов и коммерческих помещений.</p>
 <div class="page-intro__actions">
-<a class="button button--accent button--lg" href="#request">Нужна консультация</a>
+<a class="button button--accent button--lg" href="#ventilation-quiz">Подобрать вентиляцию</a>
 <a class="button button--outline button--lg" href="#projects">Наши объекты</a>
 </div>
 </div>
@@ -36,15 +36,75 @@
 </div>
 </section>
 <nav class="page-nav container" aria-label="Разделы страницы">
+<a href="#ventilation-quiz">Подбор вентиляции</a>
+<a href="#ventilation-types">Типы систем</a>
 <a href="#services">Наши услуги</a>
 <a href="#steps">Этапы работы</a>
 <a href="#projects">Наши кейсы</a>
 </nav>
-<section class="page-section container">
-<h2 class="section-title">Воздух, которым приятно дышать</h2>
-<p class="page-copy">Компания «Дом Климата» предлагает проектирование, подбор и монтаж систем вентиляции и кондиционирования в Перми и Пермском крае.</p>
-<a class="button button--accent page-cta" href="#request">Обсудить ваш проект</a>
-</section>
+<section class="page-section container" id="ventilation-types">
+<h2 class="section-title">Свежий воздух без открытых окон</h2>
+<p class="page-copy">Систему подбираем по особенностям помещения, нужным функциям, внешнему виду и бюджету. Согласуем размещение воздуховодов и решёток с планировкой и дизайном, предусмотрим фильтрацию и снижение шума.</p>
+<div class="ventilation-types">
+<article><h3>Приточная вентиляция</h3><p>Подаёт очищенный наружный воздух и подогревает его в холодное время года. Подбирается с учётом работы существующей вытяжки.</p></article>
+<article><h3>Приточно-вытяжная</h3><p>Организует подачу свежего и удаление отработанного воздуха. При необходимости дополняется рекуперацией, охлаждением или увлажнением.</p></article>
+<article><h3>Бризеры</h3><p>Компактное решение для отдельной комнаты: подача, очистка и подогрев воздуха без разветвлённой сети воздуховодов.</p></article>
+</div></section>
+<section class="page-section container" id="ventilation-quiz" aria-labelledby="ventilation-quiz-title">
+<h2 class="section-title" id="ventilation-quiz-title">Подберём вентиляцию под ваш объект</h2>
+<p class="section-lead">Ответьте на три вопроса — подготовим предварительное решение и обсудим выезд специалиста.</p>
+<div class="ventilation-quiz" data-ventilation-quiz>
+<div class="ventilation-quiz__intro"><h3>Начнём с вашей задачи</h3><p>Уточним тип помещения, желаемую систему, необходимость кондиционирования. Даже если вы ещё не определились с оборудованием, поможем разобраться.</p><p>Окончательный подбор и стоимость согласуем после изучения планировки и замера.</p><a class="page-link" href="tel:+73422717711">+7 (342) 271-77-11</a></div>
+<div class="ventilation-quiz__form"><p class="ventilation-quiz__step" data-quiz-progress role="status" aria-live="polite">Вопрос 1 из 3</p><progress class="ventilation-quiz__progress" max="3" value="1" aria-label="Прогресс подбора"></progress>
+<fieldset data-quiz-step tabindex="-1"><legend>Тип помещения</legend><div class="quiz-options"><label class="quiz-option"><input type="radio" name="place" value="Квартира"><span>Квартира</span></label><label class="quiz-option"><input type="radio" name="place" value="Дом"><span>Дом</span></label><label class="quiz-option"><input type="radio" name="place" value="Коммерческое помещение"><span>Коммерческое помещение</span></label><label class="quiz-option"><input type="radio" name="place" value="Свой вариант"><span>Свой вариант</span></label></div><label class="quiz-other" data-quiz-other="place" hidden><span class="visually-hidden">Ваш вариант</span><input type="text" placeholder="Опишите ваш вариант" maxlength="160"></label></fieldset>
+<fieldset data-quiz-step tabindex="-1" hidden><legend>Какая система вам нужна?</legend><div class="quiz-options"><label class="quiz-option"><input type="radio" name="system" value="Приточная"><span>Приточная</span></label><label class="quiz-option"><input type="radio" name="system" value="Приточно-вытяжная"><span>Приточно-вытяжная</span></label><label class="quiz-option"><input type="radio" name="system" value="Бризеры"><span>Бризеры</span></label><label class="quiz-option"><input type="radio" name="system" value="Нужна консультация"><span>Нужна консультация</span></label><label class="quiz-option"><input type="radio" name="system" value="Свой вариант"><span>Свой вариант</span></label></div><label class="quiz-other" data-quiz-other="system" hidden><span class="visually-hidden">Ваш вариант</span><input type="text" placeholder="Опишите ваш вариант" maxlength="160"></label></fieldset>
+<fieldset data-quiz-step tabindex="-1" hidden><legend>Нужно ли кондиционирование?</legend><div class="quiz-options"><label class="quiz-option"><input type="radio" name="cooling" value="Да"><span>Да</span></label><label class="quiz-option"><input type="radio" name="cooling" value="Нет"><span>Нет</span></label></div></fieldset>
+<div class="quiz-result" data-quiz-result hidden tabindex="-1"><h3>Получите консультацию</h3><p>Оставьте контакты, и мы поможем подобрать вентиляцию для вашего помещения.</p><form class="request-form" action="#" method="post" novalidate data-request-form><input type="hidden" name="quiz_answers">
+    
+    <div class="request-form__fields">
+      <div class="field">
+        <label class="field__label" for="ventilation-name">Имя</label>
+        <input class="field__input" id="ventilation-name" name="name" type="text"
+               autocomplete="name" maxlength="80" required
+               aria-describedby="ventilation-name-error">
+        <p class="field__error" id="ventilation-name-error" hidden>Напишите, как к вам обращаться</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="ventilation-phone">Телефон</label>
+        <input class="field__input" id="ventilation-phone" name="phone" type="tel"
+               inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required
+               aria-describedby="ventilation-phone-error" data-phone>
+        <p class="field__error" id="ventilation-phone-error" hidden>Введите номер полностью: 10 цифр после +7</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="ventilation-comment">Комментарий <span class="field__optional">(необязательно)</span></label>
+        <textarea class="field__input" id="ventilation-comment" name="comment" rows="3" maxlength="2000"
+                  placeholder="Площадь, сколько комнат, нужен ли монтаж" data-request-comment></textarea>
+      </div>
+
+      <div class="field">
+        <label class="checkbox">
+          <input type="checkbox" name="consent" required aria-describedby="ventilation-consent-error">
+          <span>Согласен на обработку персональных данных по <a href="../politika/" target="_blank">политике конфиденциальности</a></span>
+        </label>
+        <p class="field__error" id="ventilation-consent-error" hidden>Без согласия мы не сможем обработать заявку</p>
+      </div>
+
+      <button class="button button--accent button--lg request-form__submit" type="submit">Оставить заявку</button>
+      <p class="request-form__error" role="alert" hidden>Не удалось отправить заявку. Позвоните нам: +7 (342) 271-77-11</p>
+    </div>
+
+    <div class="request-form__success" role="status" hidden>
+      <span class="request-form__success-icon"><span class="icon icon--check" aria-hidden="true"></span></span>
+      <p class="request-form__success-title">Заявка принята</p>
+      <p class="request-form__success-text">Перезвоним в рабочее время по номеру, который вы оставили.</p>
+    </div>
+  </form></div>
+<p class="quiz-error" data-quiz-error role="alert" hidden>Выберите ответ. Для своего варианта добавьте описание.</p>
+<div class="ventilation-quiz__actions"><button class="button button--outline" type="button" data-quiz-back hidden>Назад</button><button class="button button--accent" type="button" data-quiz-next>Далее</button></div>
+</div></div></section>
 <section class="page-section container" id="services">
 <h2 class="section-title">Наши услуги</h2>
 <div class="service-rows">
@@ -72,12 +132,7 @@
 <h3>Обслуживание</h3>
 <p>Обслуживание сохраняет эффективность и продлевает срок работы вентиляционной системы.</p>
 </article>
-<article class="service-row">
-<span class="icon icon--check" aria-hidden="true">
-</span>
-<h3>Ремонт</h3>
-<p>Ремонтируем и реконструируем вентиляционные системы.</p>
-</article>
+
 </div>
 </section>
 <section class="page-section container" id="steps">
@@ -158,11 +213,12 @@
   
   <script src="../js/include-sections.js">
 </script>
-  <script src="../js/app.js">
+  <script src="../js/app.js?v=20261130-polish">
 </script>
   <script src="../vendor/fancybox/fancybox.umd.js">
 </script>
-  <script src="../js/pages.js">
+  <script src="../js/pages.js?v=20261130-review">
 </script>
+<script src="../js/revisions.js?v=20261130-polish"></script>
 </body>
 </html>

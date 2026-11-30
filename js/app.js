@@ -445,7 +445,7 @@ function initSelection() {
   var TYPES = {
     split: {
       name: 'Настенная сплит-система',
-      img: 'img/categories/home.webp',
+      img: 'img/categories/home-neutral.webp',
       url: 'catalog/?category=bitovie_konditsioneri',
       note: 'Ориентир для потолков до 2,7 м. Солнечная сторона, техника и люди в помещении повышают нагрузку: это учтёт инженер.'
     },
@@ -494,7 +494,10 @@ function initSelection() {
   function update() {
     var place = form.elements.place.value;
     var area = Number(areaInput.value);
-    var rooms = Number(form.elements.rooms.value);
+    var rooms = 1;
+    var inverter = form.elements.compressor.value;
+    var compressorNote = inverter === 'yes' ? 'Инверторный кондиционер работает плавно и тихо, поддерживает стабильную температуру и экономит электричество.' : 'On / Off доступнее при покупке. Компрессор включается и выключается при достижении нужной температуры; уровень шума и расход электроэнергии обычно выше.';
+    section.querySelector('[data-compressor-note]').textContent = compressorNote;
     var isBusiness = place === 'office' || place === 'shop';
     var power = Math.round(area * (isBusiness ? 0.12 : 0.1) * 10) / 10;
 
@@ -508,10 +511,10 @@ function initSelection() {
     areaInput.style.setProperty('--fill', percent + '%');
     areaValue.textContent = area + ' м²';
 
-    out.type.textContent = type.name;
+    out.type.textContent = typeKey === 'split' ? (inverter === 'yes' ? 'Инверторная сплит-система' : 'Сплит-система On / Off') : type.name;
     out.power.textContent = 'от ' + formatKw(power);
     out.note.textContent = type.note;
-    out.link.href = root + type.url + (typeKey === 'split' ? '&area=' + sizeFor(power)[2] : '');
+    out.link.href = root + type.url + (typeKey === 'split' ? '&area=' + sizeFor(power)[2] : '') + '&inverter=' + inverter;
     setImage(root + type.img);
 
     if (typeKey === 'split') {
@@ -529,7 +532,7 @@ function initSelection() {
     out.request.setAttribute('data-request-comment',
       'Подбор: ' + PLACES[place] + ', ' + area + ' м², комнат: ' +
       (rooms === 4 ? '4 и больше' : rooms) + '. Ориентир: ' +
-      type.name.toLocaleLowerCase('ru') + ', от ' + formatKw(power) + '.');
+      out.type.textContent.toLocaleLowerCase('ru') + ', от ' + formatKw(power) + '. ' + compressorNote);
   }
 
   form.addEventListener('input', update);
@@ -552,6 +555,52 @@ function initRequestModal() {
   var form = modal.querySelector('[data-request-form]');
   var comment = modal.querySelector('[data-request-comment]');
   var autoComment = '';
+  var quiz = modal.querySelector('[data-request-quiz]');
+  var steps = Array.from(modal.querySelectorAll('[data-request-step]'));
+  var next = modal.querySelector('[data-request-next]');
+  var back = modal.querySelector('[data-request-back]');
+  var returnButton = modal.querySelector('[data-request-return]');
+  var quizError = modal.querySelector('[data-request-quiz-error]');
+  var step = 0;
+  var context = '';
+  function answer(name) { var item = quiz.querySelector('input[name="' + name + '"]:checked'); return item ? item.value : ''; }
+  var stepAnimation;
+  function showStep() {
+    var panel = modal.querySelector('.modal__panel');
+    var previousHeight = panel.getBoundingClientRect().height;
+    if (stepAnimation) stepAnimation.cancel();
+    steps.forEach(function (item, index) { item.hidden = index !== step; });
+    quiz.hidden = step === 2;
+    form.hidden = step !== 2;
+    back.hidden = step === 0;
+    returnButton.hidden = step !== 2;
+    quizError.hidden = true;
+    modal.querySelector('[data-request-progress]').textContent = 'Шаг ' + (step + 1) + ' из 3';
+    modal.querySelector('.modal__title').textContent = step === 2 ? 'Получите консультацию' : 'Подберём кондиционер';
+    modal.querySelector('.modal__text').textContent = step === 2 ? 'Оставьте контакты — обсудим выбранный вариант и поможем подобрать оборудование.' : 'Два коротких вопроса, чтобы понять вашу задачу.';
+    if (step === 2) {
+      form.querySelector('[data-request-place]').value = answer('quiz_place');
+      form.querySelector('[data-request-compressor]').value = answer('quiz_compressor');
+    }
+    if (modal.open && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stepAnimation = panel.animate([{height: previousHeight + 'px'}, {height: panel.getBoundingClientRect().height + 'px'}], {duration: 320, easing: 'cubic-bezier(.22,1,.36,1)'});
+      (step === 2 ? form : steps[step]).animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'translateY(0)'}], {duration: 300, easing: 'ease-out'});
+    }
+    modal.scrollTop = 0;
+  }
+  next.addEventListener('click', function () {
+    if (!answer(step === 0 ? 'quiz_place' : 'quiz_compressor')) { quizError.hidden = false; return; }
+    step += 1; showStep();
+    (step === 2 ? form.querySelector('input:not([type="hidden"])') : steps[step].querySelector('input')).focus({ preventScroll: true });
+  });
+  back.addEventListener('click', function () { step = 0; showStep(); });
+  returnButton.addEventListener('click', function () { step = 1; showStep(); });
+  quiz.addEventListener('change', function (event) {
+    quizError.hidden = true;
+    if (event.target.matches('input[type="radio"]') && !steps[step].hidden) next.click();
+  });
+  new MutationObserver(function () { if (form.classList.contains('is-sent')) returnButton.hidden = true; }).observe(form, { attributes: true, attributeFilter: ['class'] });
+
 
   document.addEventListener('click', function (event) {
     var opener = event.target.closest('[data-open-request]');
@@ -566,6 +615,19 @@ function initRequestModal() {
       autoComment = text;
     }
 
+    var useQuiz = opener.hasAttribute('data-request-quiz-open');
+    modal.classList.toggle('modal--quiz', useQuiz);
+    quiz.querySelectorAll('input').forEach(function (input) { input.checked = false; });
+    context = text || '';
+    if (useQuiz) { if (comment.value === autoComment) comment.value = ''; autoComment = ''; step = 0; showStep(); }
+    else {
+      quiz.hidden = true; form.hidden = false; returnButton.hidden = true;
+      modal.querySelector('.modal__title').textContent = 'Оставить заявку';
+      modal.querySelector('.modal__text').textContent = 'Перезвоним в рабочее время, поможем подобрать оборудование и рассчитаем монтаж.';
+      if (comment.value === autoComment) comment.value = text || '';
+      form.querySelector('[data-request-place]').value = '';
+      form.querySelector('[data-request-compressor]').value = '';
+    }
     modal.showModal();
     modal.scrollTop = 0;
     document.body.classList.add('is-locked');

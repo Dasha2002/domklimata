@@ -50,18 +50,17 @@
         </div>
 
         <fieldset class="selection__group">
-          <legend class="selection__label">Сколько комнат охлаждать</legend>
-          <div class="chips chips--compact">
-            <label class="chip"><input type="radio" name="rooms" value="1" checked><span>1</span></label>
-            <label class="chip"><input type="radio" name="rooms" value="2"><span>2</span></label>
-            <label class="chip"><input type="radio" name="rooms" value="3"><span>3</span></label>
-            <label class="chip"><input type="radio" name="rooms" value="4"><span>4 и больше</span></label>
+          <legend class="selection__label">Какой тип кондиционера предпочитаете?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="compressor" value="no"><span>On / Off</span></label>
+            <label class="chip"><input type="radio" name="compressor" value="yes" checked><span>Инверторный</span></label>
           </div>
+          <p class="selection__compressor-note" data-compressor-note>Инверторный кондиционер работает плавно и тихо, поддерживает стабильную температуру и экономит электричество.</p>
         </fieldset>
       </form>
 
       <div class="selection__result" aria-live="polite">
-        <img class="selection__result-img" src="{{root}}img/categories/home.webp"
+        <img class="selection__result-img" src="{{root}}img/categories/home-neutral.webp"
              width="494" height="500" alt="" data-result-img>
 
         <p class="selection__result-label">Вам подойдёт</p>
@@ -84,22 +83,11 @@
         </p>
 
         <div class="selection__actions">
-          <button class="button button--accent" type="button" data-open-request data-request-source="selection">Оставить заявку</button>
+          <button class="button button--accent" type="button" data-open-request data-request-quiz-open data-request-source="selection">Оставить заявку</button>
           <a class="button button--light" href="{{root}}catalog/?category=bitovie_konditsioneri" data-result-link>Смотреть модели</a>
         </div>
 
-        <!-- Диапазоны площади из ТЗ: сразу в каталог с фильтром -->
-        <nav class="selection__areas" aria-labelledby="selection-areas-title">
-          <p class="selection__areas-title" id="selection-areas-title">Или сразу к моделям для своей площади</p>
-          <ul class="selection__areas-list">
-            <li><a class="selection__area" href="{{root}}catalog/?category=bitovie_konditsioneri&amp;area=20">до 20&nbsp;м²</a></li>
-            <li><a class="selection__area" href="{{root}}catalog/?category=bitovie_konditsioneri&amp;area=25">20-25&nbsp;м²</a></li>
-            <li><a class="selection__area" href="{{root}}catalog/?category=bitovie_konditsioneri&amp;area=35">25-35&nbsp;м²</a></li>
-            <li><a class="selection__area" href="{{root}}catalog/?category=bitovie_konditsioneri&amp;area=50">35-50&nbsp;м²</a></li>
-            <li><a class="selection__area" href="{{root}}catalog/?category=bitovie_konditsioneri&amp;area=70">50-70&nbsp;м²</a></li>
-            <li><a class="selection__area" href="{{root}}catalog/?category=polupromishlennie_konditsioneri">более 70&nbsp;м²</a></li>
-          </ul>
-        </nav>
+
       </div>
 
     </div>

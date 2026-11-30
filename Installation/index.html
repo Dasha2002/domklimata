@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#014454">
   <link rel="icon" href="../img/favicon.png" type="image/png">
   <link rel="preload" href="../fonts/Onest-Cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.css?v=20261028-rem">
+  <link rel="stylesheet" href="../css/styles.css?v=20261130-polish">
   <link rel="stylesheet" href="../vendor/fancybox/fancybox.css">
-  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/pages.css?v=20261130-review">
 </head>
 <body data-root="../" class="inner-page page-installation">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -44,13 +44,12 @@
 <h2 class="section-title">Установка под ваш этап ремонта</h2>
 <p class="page-copy">Планируете ремонт? Заложим коммуникации заранее и установим блоки после отделки. Если ремонт уже готов, выполним стандартный монтаж.</p>
 </section>
-<div class="container installation-options">
-<details class="page-details" open>
-<summary>Установка в 2 этапа<span class="icon icon--plus" aria-hidden="true">
-</span>
-</summary>
-<div class="page-details__body">
-<p class="page-copy">Планируем ремонт. Установка в 2 этапа.</p>
+<div class="container installation-switcher" data-installation-switcher>
+<div class="installation-tabs" role="tablist" aria-label="Этап ремонта">
+<button type="button" role="tab" id="installation-planning-tab" aria-controls="installation-planning" aria-selected="true" data-installation-tab="planning">Планируем ремонт</button>
+<button type="button" role="tab" id="installation-ready-tab" aria-controls="installation-ready" aria-selected="false" tabindex="-1" data-installation-tab="ready">Ремонт уже готов</button>
+</div>
+<section class="installation-panel" id="installation-planning" role="tabpanel" aria-labelledby="installation-planning-tab" tabindex="0"><div class="installation-panel__intro"><h3>Установка в два этапа</h3><p class="page-copy">Сначала заложим коммуникации в стены и подготовим трассу. После завершения отделки установим внутренний блок, подключим оборудование и проверим все режимы.</p></div>
 <div class="price-list">
 <table>
 <caption class="visually-hidden">Стоимость прокладки трассы</caption>
@@ -166,14 +165,8 @@
 </table>
 </div>
 <p class="page-note">К стоимости установки блоков добавляется выезд.</p>
-</div>
-</details>
-<details class="page-details">
-<summary>Стандартный монтаж<span class="icon icon--plus" aria-hidden="true">
-</span>
-</summary>
-<div class="page-details__body">
-<p class="page-copy">Есть ремонт. Стандартный монтаж.</p>
+</section>
+<section class="installation-panel" id="installation-ready" role="tabpanel" aria-labelledby="installation-ready-tab" tabindex="0" hidden><div class="installation-panel__intro"><h3>Стандартный монтаж</h3><p class="page-copy">Установим кондиционер в помещении с готовой отделкой. Согласуем расположение блоков и трассы, защитим рабочую зону и выполним пусконаладку.</p></div>
 <div class="price-list">
 <table>
 <caption class="visually-hidden">Стоимость стандартного монтажа</caption>
@@ -249,8 +242,7 @@
 </ul>
 </div>
 </div>
-</div>
-</details>
+</section>
 </div>
 <section class="page-section container">
 <h2 class="section-title">Как выглядит монтаж</h2>
@@ -898,11 +890,12 @@
   
   <script src="../js/include-sections.js">
 </script>
-  <script src="../js/app.js">
+  <script src="../js/app.js?v=20261130-polish">
 </script>
   <script src="../vendor/fancybox/fancybox.umd.js">
 </script>
-  <script src="../js/pages.js">
+  <script src="../js/pages.js?v=20261130-review">
 </script>
+<script src="../js/revisions.js?v=20261130-polish"></script>
 </body>
 </html>

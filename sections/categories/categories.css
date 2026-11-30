@@ -19,7 +19,7 @@
 /* Бенто: главная категория 2x2, остальные по ячейке */
 .categories__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-auto-rows: 17rem;
   gap: 1rem;
 }
@@ -203,8 +203,8 @@
 
 /* Котёл снят на сером фоне: без выреза, поэтому небольшой и с отступом */
 .category--soft .category__img {
-  width: 34%;
-  right: 1.5rem;
+  width: 54% !important;
+  /*right: 1.5rem;*/
   bottom: 1.5rem;
   border-radius: 0.5rem;
 }

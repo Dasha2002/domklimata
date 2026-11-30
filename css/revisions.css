@@ -1,0 +1,92 @@
+/* Правки по документу от 25 ноября. Палитра и rem-сетка текущего сайта. */
+.category__tags--types { flex-direction: column; align-items: flex-start; gap: .625rem; margin-top: 1.125rem; }
+.category__tags--types li { max-width: 28rem; }
+.category__tags--types a { display: block; padding: .65rem .85rem; white-space: normal; line-height: 1.4; }
+.category__tags--types strong { display: block; font-size: .875rem; }
+.category__tags--types span { display: block; margin-top: .2rem; font-size: .75rem; font-weight: 400; color: var(--color-muted); }
+.category__tags--types a:hover span { color: white; }
+@media (min-width: 1101px) {
+ .categories__grid > .category:last-child { grid-column: span 2; }
+ .category--soft .category__img--appliances { width: 50%; right: 0; bottom: 0; }
+}
+.category__img--appliances { width: 70%; right: -2rem; bottom: 0; border-radius: 1rem 0 0 0; mix-blend-mode: normal; }
+.selection__compressor-note { max-width: 48ch; padding: 1rem; border-left: 2px solid var(--color-brand); background: rgb(255 255 255 / 60%); font-size: .875rem; line-height: 1.6; color: var(--color-muted); }
+.services__layout { grid-template-columns: 1fr; }
+.services__feature { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
+.services__feature-img { height: 100%; min-height: 28rem; object-position: 42% center; }
+.services__feature-body { padding: 2rem; }
+.standard-included { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-top: 1.5rem; }
+.standard-included h4 { font-size: 1rem; margin-bottom: .75rem; }
+.standard-included .page-list { padding-left: 1rem; font-size: .8125rem; line-height: 1.6; color: var(--color-muted); list-style: disc; }
+.standard-included li + li { margin-top: .375rem; }
+.standard-included__note { margin: 1rem 0; font-size: .75rem; line-height: 1.5; color: var(--color-muted); }
+.services__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.installation-tabs { display: flex; width: fit-content; max-width: 100%; padding: .375rem; gap: .375rem; border-radius: var(--radius); background: var(--color-brand-tint); border: 1px solid var(--color-line); }
+.installation-tabs button { padding: .875rem 1.5rem; border-radius: var(--radius-sm); font-weight: 500; color: var(--color-brand); }
+.installation-tabs button[aria-selected="true"] { background: var(--color-brand); color: white; }
+.installation-tabs button:hover { box-shadow: inset 0 0 0 1px var(--color-brand); }
+.installation-panel { margin-top: 1.5rem; padding: 2rem; border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+.installation-panel__intro h3 { font-size: 1.75rem; margin-bottom: .75rem; }
+.installation-panel .price-list { margin-top: 1.5rem; }
+.review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.review-info { padding: 1.75rem 0; border-top: 1px solid var(--color-line); }
+.review-info h3 { font-size: 1.5rem; line-height: 1.3; }
+.review-info p { margin-top: 1rem; color: var(--color-muted); line-height: 1.65; }
+.review-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 3rem; align-items: start; }
+.review-split .page-copy { margin-top: 1.5rem; }
+.review-split .page-link { margin-top: 1.5rem; }
+.review-note { padding: 2rem; border-radius: var(--radius-lg); background: var(--color-brand-tint); }
+.review-note h3 { font-size: 1.5rem; }
+.review-note .page-list, .review-note .page-copy { margin: 1.5rem 0; }
+.review-note > .page-link { margin-right: 1.5rem; }
+.review-note .page-list { padding-left: 1.2rem; list-style: disc; color: var(--color-muted); line-height: 1.65; }
+.ventilation-quiz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3rem; margin-top: 2rem; padding: 2.5rem; border-radius: var(--radius-lg); background: var(--color-brand-tint); }
+.ventilation-quiz__intro h3 { font-size: 1.75rem; line-height: 1.25; }
+.ventilation-quiz__intro p { margin-top: 1rem; color: var(--color-muted); line-height: 1.6; }
+.ventilation-quiz__progress { display: block; width: 100%; height: .3rem; border: 0; margin: .75rem 0 1.5rem; border-radius: 1rem; overflow: hidden; accent-color: var(--color-brand); }
+.ventilation-quiz__progress::-webkit-progress-bar { background: var(--color-line); }
+.ventilation-quiz__progress::-webkit-progress-value { background: var(--color-brand); }
+.ventilation-quiz__step { font-size: .8125rem; color: var(--color-muted); }
+.ventilation-quiz legend { margin-bottom: 1rem; font-size: 1.375rem; font-weight: 500; color: var(--color-brand); }
+.quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.quiz-option { display: flex; align-items: center; gap: .625rem; padding: 1rem; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); line-height: 1.4; cursor: pointer; }
+.quiz-option:has(input:checked) { background: var(--color-brand); border-color: var(--color-brand); color: white; }
+.quiz-option:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.quiz-option input { flex: 0 0 auto; accent-color: var(--color-accent); }
+.quiz-other { margin-top: 1rem; }
+.quiz-other input { width: 100%; padding: .875rem; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: white; }
+.ventilation-quiz__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.quiz-error { margin-top: 1rem; font-size: .875rem; color: var(--color-error); }
+.quiz-result h3 { font-size: 1.5rem; }
+.quiz-result p { margin-top: 1rem; line-height: 1.6; }
+.quiz-result .button { margin-top: 1.5rem; }
+.ventilation-quiz fieldset:focus-visible, .installation-panel:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 4px; }
+.ventilation-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.ventilation-types article { padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
+.ventilation-types h3 { font-size: 1.375rem; }
+.ventilation-types p { margin-top: 1rem; color: var(--color-muted); line-height: 1.6; }
+/* В шапке восемь разделов: сохраняем ссылки в одной строке без наложения. */
+@media (min-width: 1025px) and (max-width: 1380px) { .header__links { gap: .875rem; font-size: .75rem; } .header__top-inner { gap: 1rem; } .header__meta { font-size: .75rem; } }
+@media (max-width: 1000px) {
+ .services__feature { grid-template-columns: 1fr; }
+ .services__feature-img { height: 18rem; min-height: 0; }
+ .services__list { grid-template-columns: 1fr; }
+ .review-split, .ventilation-quiz { grid-template-columns: 1fr; gap: 2rem; }
+ .ventilation-types { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+ .category__tags--types a { padding: .5rem .625rem; }
+ .category__tags--types span { font-size: .7rem; }
+ .category--main .category__body { max-width: 100%; }
+ .category--main .category__img { width: 48%; opacity: .3; }
+ .standard-included, .review-grid { grid-template-columns: 1fr; gap: 1rem; }
+ .services__feature-body, .installation-panel, .review-note, .ventilation-quiz { padding: 1.5rem; }
+ .installation-tabs { width: 100%; }
+ .installation-tabs button { flex: 1; padding: .75rem .625rem; font-size: .875rem; }
+ .installation-panel__intro h3 { font-size: 1.5rem; }
+ .quiz-options { grid-template-columns: 1fr; }
+ .review-info { padding-block: 1.25rem; }
+ .review-grid { margin-top: 1.5rem; }
+}
+
+.category--soft .category__img--appliances { width: auto; height: 82%; max-width: 42%; object-fit: contain; /*right: 1.5rem;*/ bottom: .5rem; border-radius: 0; mix-blend-mode: normal; }

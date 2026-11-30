@@ -1,0 +1,1 @@
+<section class="service-cta"><div class="container"><div><h2>Расскажите о вашей задаче</h2><p>Уточним детали, подберём оборудование и согласуем состав работ.</p></div><button class="button button-primary" type="button" data-open-service-request="<?= e($pageLabel) ?>">Оставить заявку <?= icon('arrow') ?></button></div></section>

@@ -1,0 +1,27 @@
+[
+  {
+    "asset": "neutral-home",
+    "prompt": "Edit this exact product cutout. Remove the blue Axioma logo and the word AXIOMA from the white front casing so the air conditioner outdoor unit is entirely unbranded. Seamlessly restore smooth white painted metal in that small region. Preserve all product geometry, grille, fan, lighting, perspective and size. Preserve transparent background. No new text, marks, decorations or logos.",
+    "mode": "Built-in image_gen"
+  },
+  {
+    "asset": "neutral-heating",
+    "prompt": "Edit this exact product photo. Remove the small KENTATSU logo and word from the white boiler casing, replacing only that region with smooth matched white metal. Preserve exact product, perspective, controls, shadows, overall framing. Plain white existing background. No branding or added marks.",
+    "mode": "Built-in image_gen"
+  },
+  {
+    "asset": "appliances",
+    "prompt": "Photorealistic interior architecture photograph for a Russian household appliance supplier website, landscape 3:2. A real contemporary compact apartment kitchen, matte light gray cabinets and white wall, integrated black oven, black induction cooktop, simple slim hood, understated steel refrigerator at right, built-in dishwasher. All equipment completely unbranded with no logos, text or invented labels. A small natural wood surface detail and deep petrol #014454 cabinet section with a tiny muted orange ceramic cup tie into brand colors. Natural overcast daylight, real restrained styling and tactile material detail, believable functional proportions, ordinary attractive home not luxury fantasy. No people, no graphic design, no text overlay. View diagonally so the kitchen appliances are clearly visible and all useful in a wide crop. Avoid glossy artificial 3D render aesthetic.",
+    "mode": "Built-in image_gen"
+  },
+  {
+    "asset": "consultation-a",
+    "prompt": "Natural photorealistic editorial photograph for a small website consultation card, horizontal 3:2, modest modern apartment in Russia. A female homeowner and a professional HVAC adviser seen in candid three-quarter side view, standing at a table reviewing a printed room floor plan. White wall mounted air conditioner in background, no branding or writing on equipment or clothing. Adviser wears a plain deep petrol work shirt, neutral window daylight, tidy real apartment, natural human posture and facial detail, paper plan has abstract linework with no text. Main people and plan central-right for crop, no text overlay or logos, no handshake, no stock-photo posing, no AI glossy render. Quiet gray-white brand palette with a small understated orange accent.",
+    "mode": "Built-in image_gen"
+  },
+  {
+    "asset": "consultation-b",
+    "prompt": "Photorealistic restrained architectural lifestyle photograph for a small HVAC equipment consultation website banner, horizontal 3:2. Comfortable real bright gray-white apartment living room, unbranded white split air conditioner high on the wall, a person from behind in right foreground holding a simple white remote and adjusting air conditioner. Face not seen, hand anatomically natural. Deep petrol textile cushion on gray sofa, natural daylight, realistic plaster and wood texture, no writing or logos anywhere, no tablet screen with fake data, no staged advertising pose, no text overlay, no glossy 3D render look. Air conditioner and person stay visible in a narrow central crop.",
+    "mode": "Built-in image_gen"
+  }
+]

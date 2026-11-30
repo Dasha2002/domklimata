@@ -100,3 +100,22 @@
     font-size: 1.5rem;
   }
 }
+
+/* Подбор кондиционера: помещение, компрессор, контакты. Скролл у внешнего dialog. */
+.modal--quiz .modal__panel { width: min(46rem, 100%); }
+.request-quiz__progress { margin: 1.5rem 0 1rem; color: var(--color-muted); font-size: .8125rem; }
+.request-quiz legend { font-size: 1.375rem; font-weight: 600; margin-bottom: 1.25rem; color: var(--color-brand); }
+.request-quiz__choices { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
+.request-quiz__choice { display: flex; align-items: flex-start; gap: .75rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: var(--radius); cursor: pointer; background: var(--color-brand-tint); }
+.request-quiz__choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.request-quiz__choice > .icon { flex: 0 0 1.5rem; color: var(--color-brand); margin-top: .125rem; }
+.request-quiz__choice strong { display: block; font-weight: 600; }
+.request-quiz__choice small { display: block; font-size: .875rem; line-height: 1.5; margin-top: .5rem; color: var(--color-muted); }
+.request-quiz__choice:hover { border-color: var(--color-brand); }
+.request-quiz__choice:has(input:checked) { background: var(--color-brand); border-color: var(--color-brand); color: white; }
+.request-quiz__choice:has(input:checked) small, .request-quiz__choice:has(input:checked) > .icon { color: white; }
+.request-quiz__choice:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.request-quiz__nav { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
+.request-quiz__error { margin-top: 1rem; font-size: .875rem; color: var(--color-error); }
+.request-quiz__return { margin: 1rem 0 1.5rem; color: var(--color-brand); font-size: .875rem; }
+@media(max-width: 640px) { .request-quiz__choices { grid-template-columns: 1fr; } .request-quiz__choice { padding: 1rem; } .request-quiz legend { font-size: 1.2rem; } }
