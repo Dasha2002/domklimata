@@ -90,3 +90,16 @@
 }
 
 .category--soft .category__img--appliances { width: auto; height: 82%; max-width: 42%; object-fit: contain; /*right: 1.5rem;*/ bottom: .5rem; border-radius: 0; mix-blend-mode: normal; }
+
+.columns-block-ventilation {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    justify-content: space-between;
+}
+.block-col-ventilation .text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 400px;
+}
