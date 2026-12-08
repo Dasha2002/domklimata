@@ -55,10 +55,28 @@
  var counter=document.createElement('span');counter.className='case-photos__counter';counter.setAttribute('role','status');counter.setAttribute('aria-live','polite');counter.setAttribute('aria-atomic','true');controls.appendChild(counter);
  var next=arrow('Следующее фото','chevron-right');
  gallery.after(controls);
+ var settleFrame=0;
+ function cancelSettle(){if(settleFrame)cancelAnimationFrame(settleFrame);settleFrame=0;}
  function showPage(index,instant){
+  cancelSettle();
   page=Math.max(0,Math.min(index,maxPage));
   updateControls();
-  gallery.scrollTo({left:offset(page),behavior:instant||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  var target=offset(page);var from=gallery.scrollLeft;
+  gallery.classList.add('is-settling');
+  if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(target-from)<1){
+   gallery.scrollLeft=target;gallery.classList.remove('is-settling');return;
+  }
+  var started=performance.now();
+  var duration=320;
+  function tick(now){
+   var progress=Math.min(1,(now-started)/duration);
+   var ease=1-Math.pow(1-progress,3);
+   gallery.scrollLeft=from+(target-from)*ease;
+   if(progress<1){settleFrame=requestAnimationFrame(tick);}else{
+    settleFrame=0;gallery.scrollLeft=target;gallery.classList.remove('is-settling');
+   }
+  }
+  settleFrame=requestAnimationFrame(tick);
  }
  prev.addEventListener('click',function(){showPage(page-1);});next.addEventListener('click',function(){showPage(page+1);});
  controls.hidden=pageCount<2;
@@ -79,7 +97,9 @@
  // Touch scrolling is native: horizontal swipes, momentum and vertical page
  // scrolling are coordinated by the browser instead of competing handlers.
  gallery.addEventListener('pointerdown',function(event){
-  if(event.pointerType!=='mouse'||event.button!==0||maxPage===0)return;
+  if(event.pointerType!=='mouse'){cancelSettle();gallery.classList.remove('is-settling');return;}
+  if(event.button!==0||maxPage===0)return;
+  cancelSettle();
   suppressClick=false;
   gesture={id:event.pointerId,x:event.clientX,y:event.clientY,dragging:false,start:gallery.scrollLeft,page:page,delta:0};
  });
@@ -88,7 +108,7 @@
   var dx=event.clientX-gesture.x;var dy=event.clientY-gesture.y;
   if(!gesture.dragging){
    if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
-   if(Math.abs(dy)>Math.abs(dx)){gesture=null;return;}
+   if(Math.abs(dy)>Math.abs(dx)){gesture=null;showPage(page);return;}
    gesture.dragging=true;suppressClick=true;
    gallery.setPointerCapture(event.pointerId);gallery.classList.add('is-dragging');
   }
@@ -98,17 +118,21 @@
  function finish(event){
   if(!gesture||gesture.id!==event.pointerId)return;
   var current=gesture;gesture=null;
-  if(!current.dragging)return;
+  if(!current.dragging){showPage(page);return;}
+  // Keep snapping disabled until the interpolation has reached its target.
+  gallery.classList.add('is-settling');
   gallery.classList.remove('is-dragging');
   if(gallery.hasPointerCapture(event.pointerId))gallery.releasePointerCapture(event.pointerId);
   var threshold=Math.min(40,gallery.clientWidth*.08);
   var direction=event.type==='pointercancel'||Math.abs(current.delta)<threshold?0:(current.delta<0?1:-1);
-  showPage(current.page+direction);
+  var nearest=Math.round(gallery.scrollLeft/(links.length>1?offset(1):1));
+  if(nearest===current.page&&direction)nearest=current.page+direction;
+  showPage(nearest);
  }
  gallery.addEventListener('pointerup',finish);
  gallery.addEventListener('pointercancel',finish);
  gallery.addEventListener('lostpointercapture',function(event){if(gesture&&gesture.dragging)finish(event);});
- gallery.addEventListener('pointerleave',function(){if(gesture&&!gesture.dragging)gesture=null;});
+ gallery.addEventListener('pointerleave',function(){if(gesture&&!gesture.dragging){gesture=null;showPage(page);}});
  gallery.addEventListener('click',function(event){if(suppressClick){event.preventDefault();event.stopImmediatePropagation();suppressClick=false;}},true);
  if(window.ResizeObserver){new ResizeObserver(function(){if(!gesture)showPage(page,true);}).observe(gallery);}else{window.addEventListener('resize',function(){showPage(page,true);});}
  var related=document.querySelector('[data-case-related]');
