@@ -1,0 +1,9 @@
+.install-options-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:2rem;}
+.install-option {display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--color-line);border-radius:var(--radius-lg);background:var(--color-surface);}
+.install-option__image {aspect-ratio:1;background:#e8e7e8 url('../img/content/installation-diagrams.webp?v=3') no-repeat;background-size:400% 300%;}
+.install-option__body {display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:.875rem;padding:1.5rem;}
+.install-option h3 {font-size:clamp(1.125rem,2vw,1.375rem);line-height:1.25;color:var(--color-brand-dark);}
+.install-option p {color:var(--color-muted);line-height:1.5;}
+.install-option .install-option__price {margin-top:auto;padding-top:.25rem;font-weight:650;color:var(--color-brand-dark);}
+@media(max-width:1000px) {.install-options-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px) {.install-options-grid {grid-template-columns:1fr;gap:1rem;}}
