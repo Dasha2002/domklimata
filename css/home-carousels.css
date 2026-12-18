@@ -1,0 +1,11 @@
+.home-carousel {position:relative;min-width:0;margin:0;background:var(--color-brand-tint);}
+.home-carousel__track {display:flex;width:100%;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;}
+.home-carousel__track::-webkit-scrollbar {display:none;}
+.home-carousel__slide {flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;}
+.home-carousel__slide img {display:block;width:100%;height:100%;object-fit:cover;}
+.home-carousel__count {position:absolute;bottom:.875rem;right:.875rem;padding:.3rem .65rem;border-radius:1rem;background:var(--color-surface);color:var(--color-brand-dark);font-size:.875rem;font-variant-numeric:tabular-nums;}
+.home-carousel .pr-gallery__nav:disabled {opacity:.55;cursor:default;}
+.case--main .home-carousel {height:auto;min-height:22.5rem;}
+.case--main .home-carousel__track {position:absolute;inset:0;}
+.home-carousel__label {position:absolute;bottom:.875rem;left:.875rem;margin:0;padding:.3rem .65rem;border-radius:1rem;background:var(--color-surface);color:var(--color-brand-dark);font-size:.8125rem;pointer-events:none;}
+@media(max-width:640px) {.home-carousel,.case--main .home-carousel {height:17rem;min-height:0;}}
