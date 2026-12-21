@@ -116,6 +116,31 @@
   color: var(--color-muted);
 }
 
+#faq .faq__answer :is(ul, ol) {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.5rem;
+}
+
+#faq .faq__answer ul {
+  list-style-type: disc;
+  list-style-type: "–  ";
+}
+
+#faq .faq__answer ol {
+  list-style-type: decimal;
+}
+
+#faq .faq__answer li::marker {
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+#faq .faq__answer strong {
+  color: var(--color-brand-dark);
+  font-weight: 600;
+}
+
 .faq__answer a {
   color: var(--color-brand);
   text-decoration: underline;
