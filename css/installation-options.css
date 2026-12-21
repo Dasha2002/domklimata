@@ -7,3 +7,17 @@
 .install-option .install-option__price {margin-top:auto;padding-top:.25rem;font-weight:650;color:var(--color-brand-dark);}
 @media(max-width:1000px) {.install-options-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px) {.install-options-grid {grid-template-columns:1fr;gap:1rem;}}
+
+.install-option__image--window {
+  background: #e8e7e8 url('../img/content/installation-under-window.webp?v=2') center / cover no-repeat;
+}
+
+.install-option__image--cassette {
+  background: #e8e7e8 url('../img/content/installation-ceiling-cassette.webp') center / cover no-repeat;
+}
+
+.install-option .button--primary {
+  padding-inline: 1.25rem;
+  border: 0;
+  white-space: normal;
+}
