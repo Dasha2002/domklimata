@@ -160,3 +160,26 @@
     font-size: 1.1875rem;
   }
 }
+
+.projects .case--ship .home-carousel {
+  min-height: clamp(20rem, 55vw, 27rem);
+}
+
+.case--ship .case__poster {
+  background: linear-gradient(140deg, #173c55, #2c5672 48%, #b4c6d4);
+}
+
+.case--ship .case__poster img {
+  object-fit: contain;
+}
+
+.case--ship .home-carousel__slide:not(.case__poster) img {
+  object-position: center 42%;
+}
+
+@media (max-width: 640px) {
+  .projects .case--ship .home-carousel {
+    height: clamp(17rem, 80vw, 20rem);
+    min-height: 0;
+  }
+}
